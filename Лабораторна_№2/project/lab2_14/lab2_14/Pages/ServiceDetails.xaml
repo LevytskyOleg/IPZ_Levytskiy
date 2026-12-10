@@ -1,0 +1,70 @@
+<Window
+    Background="{DynamicResource WindowBackground}"
+    Height="680"
+    ResizeMode="NoResize"
+    Title="Послуга — деталі"
+    Width="480"
+    WindowStartupLocation="CenterScreen"
+    x:Class="lab2_14.ServiceDetails"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.Resources>
+        <ResourceDictionary Source="../styles.xaml" />
+    </Window.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Border Margin="20" Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource TitleStyle}" Text="{Binding Name}" />
+                <TextBlock Style="{StaticResource MutedStyle}" Text="{Binding Category}" />
+                <TextBlock Margin="0,6,0,0" Style="{StaticResource ValueStyle}" Text="{Binding Price}" />
+                <TextBlock Style="{StaticResource ValueStyle}" Text="{Binding Description}" />
+                <TextBlock Style="{StaticResource ValueStyle}" Text="{Binding Rating}" />
+
+                <Button Click="SignUpClick" Content="Записатися на послугу" />
+
+                <Border BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="0,1,0,0" Margin="0,14,0,10" />
+
+                <TextBlock Style="{StaticResource LabelStyle}" Text="Оцінити якість послуги" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ComboBox Grid.Column="0" ItemsSource="{Binding RatingOptions}" SelectedItem="{Binding ReviewRating}" />
+                    <Button Click="RateClick" Content="Оцінити" Grid.Column="1" Height="34" Margin="8,2,0,10" />
+                </Grid>
+
+                <Border BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="0,1,0,0" Margin="0,4,0,10" />
+
+                <TextBlock Style="{StaticResource LabelStyle}" Text="Залишити відгук" />
+                <TextBox Text="{Binding ReviewerName, UpdateSourceTrigger=PropertyChanged}" ToolTip="Ваше ім'я" />
+                <TextBox AcceptsReturn="True" Height="60" Text="{Binding ReviewText, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" ToolTip="Текст відгуку" />
+                <Button Click="AddReviewClick" Content="Додати відгук" />
+
+                <TextBlock Style="{StaticResource ErrorStyle}" Text="{Binding ErrorText}" />
+
+                <Border BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="0,1,0,0" Margin="0,4,0,10" />
+
+                <TextBlock Style="{StaticResource LabelStyle}" Text="Відгуки" />
+                <ItemsControl ItemsSource="{Binding Reviews}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,0,0,6" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock FontWeight="SemiBold">
+                                        <Run Text="{Binding ReviewerName, Mode=OneWay}" />
+                                        <Run Text=" — " />
+                                        <Run Text="{Binding Rating, Mode=OneWay, StringFormat='{}{0} ★'}" />
+                                    </TextBlock>
+                                    <TextBlock Style="{StaticResource ValueStyle}" Text="{Binding Text}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Button Click="CloseClick" Content="Закрити" HorizontalAlignment="Center" Style="{StaticResource SecondaryButton}" />
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</Window>

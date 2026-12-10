@@ -1,0 +1,25 @@
+<Window
+    Background="{DynamicResource WindowBackground}"
+    Height="260"
+    ResizeMode="NoResize"
+    Title="Завершення запису"
+    Width="360"
+    WindowStartupLocation="CenterOwner"
+    x:Class="lab2_14.AwardPoints"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.Resources>
+        <ResourceDictionary Source="../styles.xaml" />
+    </Window.Resources>
+    <Border Margin="16" Style="{StaticResource CardStyle}">
+        <StackPanel>
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Кількість бонусних балів за відвідування" />
+            <TextBox Text="{Binding Points, UpdateSourceTrigger=PropertyChanged}" x:Name="PointsBox" />
+            <TextBlock Style="{StaticResource ErrorStyle}" Text="{Binding ErrorText}" />
+            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                <Button Click="CancelClick" Content="Скасувати" IsCancel="True" Style="{StaticResource SecondaryButton}" />
+                <Button Click="OkClick" Content="Завершити запис" IsDefault="True" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
