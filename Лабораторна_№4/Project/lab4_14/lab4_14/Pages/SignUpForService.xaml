@@ -1,0 +1,38 @@
+<Window
+    Background="{DynamicResource WindowBackground}"
+    Height="580"
+    ResizeMode="NoResize"
+    Title="Запис на послугу"
+    Width="420"
+    WindowStartupLocation="CenterScreen"
+    x:Class="lab4_14.SignUpForService"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.Resources>
+        <ResourceDictionary Source="../styles.xaml" />
+    </Window.Resources>
+    <Border Margin="20" Style="{StaticResource CardStyle}">
+        <StackPanel>
+            <TextBlock Style="{StaticResource TitleStyle}" Text="Запис на послугу" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Ім'я клієнта" />
+            <TextBox IsEnabled="{Binding IsIdle}" Text="{Binding ClientName, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Номер телефону" />
+            <TextBox IsEnabled="{Binding IsIdle}" Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}" ToolTip="+380XXXXXXXXX" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Дата (РРРР-ММ-ДД)" />
+            <TextBox IsEnabled="{Binding IsIdle}" Text="{Binding Date, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Час (ГГ:ХХ)" />
+            <TextBox IsEnabled="{Binding IsIdle}" Text="{Binding Time, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Style="{StaticResource ErrorStyle}" Text="{Binding ErrorText}" />
+
+            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                <Button Click="CloseClick" Content="Скасувати" IsCancel="True" IsEnabled="{Binding IsIdle}" Style="{StaticResource SecondaryButton}" />
+                <Button Click="SubmitClick" Content="Записатися" IsDefault="True" IsEnabled="{Binding IsIdle}" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
